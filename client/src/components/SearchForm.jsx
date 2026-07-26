@@ -592,6 +592,7 @@ function SearchForm({ onSubmit, loading }) {
                     }
                   }}
                   title="AI suggestions"
+                  aria-label="AI suggestions"
                 >
                   <Sparkles size={16} />
                 </button>
