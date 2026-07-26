@@ -138,10 +138,11 @@ export async function getAudienceProfile(businessType, niche = '') {
   const normalizedNiche = (niche || '').toLowerCase().trim();
 
   // Cache lookup
+  // ⚡ Bolt: Using .lean() for read-only cache hit check to avoid Mongoose document instantiation
   const existing = await AudienceProfile.findOne({
     businessType: normalizedType,
     niche: normalizedNiche
-  }).exec();
+  }).lean().exec();
 
   if (existing) {
     console.info(
