@@ -523,6 +523,7 @@ function Chat() {
                 }
               }}
               title={isSidebarLocked ? "Collapse sidebar" : "Pin sidebar"}
+              aria-label={isSidebarLocked ? "Collapse sidebar" : "Pin sidebar"}
             >
               <Menu size={18} />
             </button>
@@ -571,6 +572,7 @@ function Chat() {
           className="mobile-history-toggle-btn" 
           onClick={() => setIsMobileDrawerOpen(true)}
           title="Recent Analyses"
+          aria-label="Recent Analyses"
         >
           <History size={16} />
         </button>
@@ -581,7 +583,7 @@ function Chat() {
             <div className="mobile-history-drawer" onClick={(e) => e.stopPropagation()}>
               <header className="mobile-drawer-header">
                 <h3>Recent Analyses</h3>
-                <button className="mobile-drawer-close-btn" onClick={() => setIsMobileDrawerOpen(false)} title="Close menu">
+                <button className="mobile-drawer-close-btn" onClick={() => setIsMobileDrawerOpen(false)} title="Close menu" aria-label="Close menu">
                   <X size={18} />
                 </button>
               </header>
@@ -683,7 +685,7 @@ function Chat() {
                   <span className="context-mode">Context Mode</span>
                   <span className="context-name">{currentContext.input.businessType} · {currentContext.input.location}</span>
                 </div>
-                <button className="context-clear-btn" onClick={startNewChat} title="Clear context">
+                <button className="context-clear-btn" onClick={startNewChat} title="Clear context" aria-label="Clear context">
                   <X size={10} />
                 </button>
               </div>
