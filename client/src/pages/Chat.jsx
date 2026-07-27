@@ -5,6 +5,7 @@ import {
   MessageSquare, ChevronRight, X, Mic, MicOff, StopCircle,
   Settings, Key, Eye, EyeOff, Check, Menu
 } from 'lucide-react';
+import DOMPurify from 'dompurify';
 import { useAnalysis } from '../hooks/useAnalysis.js';
 import { sendChatMessage, sendGeneralChatMessage } from '../api/analysisApi.js';
 
@@ -166,7 +167,7 @@ function MessageContent({ text }) {
       {parts.map((part, i) =>
         part.type === 'chart'
           ? <VisualChart key={i} content={part.content} />
-          : <div key={i} dangerouslySetInnerHTML={{ __html: parseMarkdownToHtml(part.content) }} />
+          : <div key={i} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(parseMarkdownToHtml(part.content)) }} />
       )}
     </div>
   );
