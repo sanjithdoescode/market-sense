@@ -11,6 +11,7 @@ export async function findHistory({ clerkId, limit = 25 } = {}) {
     .limit(limit)
     .populate('search')
     .select('-rawAiResponse')
+    .lean() // Performance optimization: return POJO instead of Mongoose document
     .exec();
 }
 
@@ -23,7 +24,11 @@ export async function findHistoryById(id, clerkId) {
   // Ownership is enforced at the database level: the query only succeeds if
   // the document's clerkId matches. Returns null (→ 404) if the id exists but
   // belongs to another user, preventing data-existence timing attacks.
-  return Analysis.findOne({ _id: id, clerkId }).populate('search').populate('competitors').exec();
+  return Analysis.findOne({ _id: id, clerkId })
+    .populate('search')
+    .populate('competitors')
+    .lean() // Performance optimization: return POJO instead of Mongoose document
+    .exec();
 }
 
 
@@ -32,7 +37,9 @@ export async function deleteHistoryById(id, clerkId) {
     throw new Error('[historyRepository] deleteHistoryById called without a valid clerkId — refusing unscoped deletion.');
   }
 
-  const analysis = await Analysis.findOne({ _id: id, clerkId }).exec();
+  const analysis = await Analysis.findOne({ _id: id, clerkId })
+    .lean() // Performance optimization: return POJO since we only need the IDs for static deletion queries
+    .exec();
 
   if (!analysis) {
     return null;
