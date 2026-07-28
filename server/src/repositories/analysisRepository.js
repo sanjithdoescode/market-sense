@@ -114,5 +114,11 @@ export async function saveAnalysisRecord({
 }
 
 export async function findAnalysisById(id) {
-  return Analysis.findById(id).populate('search').populate('competitors').exec();
+  return Analysis.findById(id)
+    .populate('search')
+    .populate('competitors')
+    // ⚡ Bolt: Prevents Mongoose Document allocation. Returns POJO for faster JSON serialization
+    // in the API layer. Downstream responseFormatter safely maps _id to id.
+    .lean()
+    .exec();
 }
