@@ -294,8 +294,9 @@ function CompetitorTable({ competitors = [], assessment = [] }) {
                           rel="noopener noreferrer" 
                           className="action-icon-link" 
                           title="Open in Google Maps"
+                          aria-label={`Open ${competitor.name} in Google Maps`}
                         >
-                          <MapPin size={15} />
+                          <MapPin size={15} aria-hidden="true" />
                         </a>
                         <a 
                           href={reviewsUrl} 
@@ -303,16 +304,18 @@ function CompetitorTable({ competitors = [], assessment = [] }) {
                           rel="noopener noreferrer" 
                           className="action-icon-link" 
                           title="Search Google Reviews"
+                          aria-label={`Search Google Reviews for ${competitor.name}`}
                         >
-                          <MessageSquare size={15} />
+                          <MessageSquare size={15} aria-hidden="true" />
                         </a>
                         <button 
                           type="button" 
                           className="action-icon-btn" 
                           onClick={() => setSelectedCompetitor(competitor)}
                           title="View Details"
+                          aria-label={`View details for ${competitor.name}`}
                         >
-                          <Eye size={15} />
+                          <Eye size={15} aria-hidden="true" />
                         </button>
                       </div>
                     </td>

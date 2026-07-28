@@ -1,0 +1,3 @@
+## 2024-05-18 - [ARIA Context in Data Tables]
+**Learning:** Icon-only buttons within data tables require entity-specific context in their `aria-label` (e.g., "View details for Mock Cafe" instead of just "View Details"). Without this context, screen reader users navigating by interactive elements (e.g., pressing Tab) hear repeated generic labels and lose the association to the specific row data. Adding `aria-hidden="true"` to nested icons prevents redundant announcements.
+**Action:** When implementing tables or lists with repetitive icon-only actions, always dynamically construct the `aria-label` to include identifying information from the row item.
