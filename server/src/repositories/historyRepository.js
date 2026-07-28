@@ -11,6 +11,10 @@ export async function findHistory({ clerkId, limit = 25 } = {}) {
     .limit(limit)
     .populate('search')
     .select('-rawAiResponse')
+    // ⚡ Bolt: Adding .lean() to bypass hydrating full Mongoose documents.
+    // This reduces memory overhead and execution time for read-only array endpoints.
+    // Safe here because `formatHistoryItem` correctly processes POJOs via `toPlain`/`toId`.
+    .lean()
     .exec();
 }
 
