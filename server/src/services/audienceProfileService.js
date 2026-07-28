@@ -141,7 +141,9 @@ export async function getAudienceProfile(businessType, niche = '') {
   const existing = await AudienceProfile.findOne({
     businessType: normalizedType,
     niche: normalizedNiche
-  }).exec();
+  })
+    // ⚡ Bolt: Optimize cache hit by avoiding full document hydration. Reduces execution time.
+    .lean().exec();
 
   if (existing) {
     console.info(
